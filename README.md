@@ -36,13 +36,23 @@ This looks things up in BuildOS. To let Codex add and edit work too, follow the
 
 ## Update
 
+Claude Code:
+
 ```bash
 claude plugin marketplace update buildos
 claude plugin update buildos@buildos
 ```
 
+Codex:
+
+```bash
+codex plugin marketplace upgrade buildos
+codex plugin add buildos@buildos
+```
+
 **Installed before December 21, 2026?** The plugin moved here. Run
-`claude plugin marketplace remove buildos`, then the two install commands above.
+`claude plugin marketplace remove buildos` (or `codex plugin marketplace remove buildos`), then
+install it again with the commands above.
 
 ## Other apps and help
 
