@@ -10,6 +10,7 @@ On a refusal, follow `error.details.access_needed`. Show its `say_to_user` and u
 
 - With `next.open_url`, let the user handle the BuildOS consent prompt or link. Resume after approval.
 - With `next.tool` set to `request_project_access`, ask the user before contacting the project owner in their name. On their yes, use the returned `next.args` once. To resume, call `check_project_access` with the project ID and original `intent` (`read` or `write`). Retry the original operation only when ready. Leave a pending request alone and respect a denial.
+- With `next.tool` set to `create_onto_task`, the refusal is about something only the project's owner should do: changing the project itself, or removing work somebody else made or worked on. Ask the user first. On their yes, create that one task with `next.args`, adding what should change and why. Don't look for another tool that gets the same result.
 - With no next action, relay the explanation. If an older response gives only `project_not_granted_to_connector` and a `grant_url`, offer that link to the user.
 
 ## One edit for review
